@@ -1,0 +1,123 @@
+### Baseline: Fetch first page with default pagination
+GET http://localhost:8000/api/v1/blog/articles
+Accept: application/json
+
+### Baseline: Custom pagination (page 2, 5 per page)
+GET http://localhost:8000/api/v1/blog/articles?per_page=5&page=2
+Accept: application/json
+
+### Advanced: Filter by status (exact match) + view_count (greater than)
+GET http://localhost:8000/api/v1/blog/articles?filter[status][eq]=published&filter[view_count][gt]=100&per_page=10
+Accept: application/json
+
+### Advanced: Full-text search for "Laravel"
+GET http://localhost:8000/api/v1/blog/articles?search=Laravel&per_page=10
+Accept: application/json
+
+### Advanced: Filter with IN operator for multiple statuses
+GET http://localhost:8000/api/v1/blog/articles?filter[status][in]=published,draft&per_page=10
+Accept: application/json
+
+### Advanced: Sort descending by view_count
+GET http://localhost:8000/api/v1/blog/articles?sort=-view_count&per_page=10
+Accept: application/json
+
+### Advanced: Sort ascending by title
+GET http://localhost:8000/api/v1/blog/articles?sort=title&per_page=10
+Accept: application/json
+
+### Relationship: Filter by category slug
+GET http://localhost:8000/api/v1/blog/articles?filter[category.slug][eq]=tech&per_page=10
+Accept: application/json
+
+### Relationship: Filter by category name with LIKE
+GET http://localhost:8000/api/v1/blog/articles?filter[category.name][like]=Techno&per_page=10
+Accept: application/json
+
+### Nested Relation: Filter by comment author name
+GET http://localhost:8000/api/v1/blog/articles?filter[comments.user.name][like]=John&per_page=10
+Accept: application/json
+
+### Combined: Multiple filters + search + sort
+GET http://localhost:8000/api/v1/blog/articles?filter[status][eq]=published&filter[view_count][gte]=50&filter[category.slug][eq]=tech&search=framework&sort=-view_count&per_page=10
+Accept: application/json
+
+### Filter by published_at (filled - has value)
+GET http://localhost:8000/api/v1/blog/articles?filter[published_at][filled]=1&per_page=5
+Accept: application/json
+
+### Filter by published_at (empty - no value)
+GET http://localhost:8000/api/v1/blog/articles?filter[published_at][empty]=1&per_page=5
+Accept: application/json
+
+### ==============================
+### Categories
+### ==============================
+
+### Categories: Baseline list with default pagination
+GET http://localhost:8000/api/v1/blog/categories
+Accept: application/json
+
+### Categories: Filter by name (exact)
+GET http://localhost:8000/api/v1/blog/categories?filter[name][eq]=Technology
+Accept: application/json
+
+### Categories: Filter by name (like)
+GET http://localhost:8000/api/v1/blog/categories?filter[name][like]=Techn&per_page=5
+Accept: application/json
+
+### Categories: Filter by slug (exact)
+GET http://localhost:8000/api/v1/blog/categories?filter[slug][eq]=tech
+Accept: application/json
+
+### Categories: Filter by slug (IN)
+GET http://localhost:8000/api/v1/blog/categories?filter[slug][in]=tech,health&per_page=5
+Accept: application/json
+
+### Categories: Sort ascending by name
+GET http://localhost:8000/api/v1/blog/categories?sort=name&per_page=10
+Accept: application/json
+
+### Categories: Sort descending by name
+GET http://localhost:8000/api/v1/blog/categories?sort=-name&per_page=10
+Accept: application/json
+
+### Categories: Custom pagination (page 2, 5 per page)
+GET http://localhost:8000/api/v1/blog/categories?per_page=5&page=2
+Accept: application/json
+
+### ==============================
+### Tags
+### ==============================
+
+### Tags: Baseline list with default pagination
+GET http://localhost:8000/api/v1/blog/tags
+Accept: application/json
+
+### Tags: Filter by name (exact)
+GET http://localhost:8000/api/v1/blog/tags?filter[name][eq]=Laravel
+Accept: application/json
+
+### Tags: Filter by name (like)
+GET http://localhost:8000/api/v1/blog/tags?filter[name][like]=Lar&per_page=5
+Accept: application/json
+
+### Tags: Filter by slug (exact)
+GET http://localhost:8000/api/v1/blog/tags?filter[slug][eq]=php
+Accept: application/json
+
+### Tags: Filter by slug (IN)
+GET http://localhost:8000/api/v1/blog/tags?filter[slug][in]=laravel,vue&per_page=5
+Accept: application/json
+
+### Tags: Sort ascending by name
+GET http://localhost:8000/api/v1/blog/tags?sort=name&per_page=10
+Accept: application/json
+
+### Tags: Sort descending by name
+GET http://localhost:8000/api/v1/blog/tags?sort=-name&per_page=10
+Accept: application/json
+
+### Tags: Custom pagination (page 2, 5 per page)
+GET http://localhost:8000/api/v1/blog/tags?per_page=5&page=2
+Accept: application/json
